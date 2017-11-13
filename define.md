@@ -1,6 +1,8 @@
 # `define`
 Use `define` to associate a string identifier to a resource. Resources can be anything.
 
+> resource.js operates within one or more `Context`s. The globally exported variable `resource` is also a reference to the current default context. The global function `define` is an alias for the `define` method on the current default context. Thus `define` is an alias for `window.resource.define`, but `define` can also be called on any `Context` instance.
+
 ## Contents
 
  - [`define`](#define) : Basic usage similar to AMD loaders
