@@ -15,10 +15,12 @@ define('string-utils', function() {
 });
 
 // typical factory function with dependencies
-define('app-user-form', ['jquery', 'app-constants', 'app-form-base'], function($, constants, FormBase) {
-    function UserForm() { ... }
-    return UserForm;
-});
+define('app-user-form', ['jquery', 'app-constants', 'app-form-base'], 
+    function($, constants, FormBase) {
+        function UserForm() { ... }
+        return UserForm;
+    }
+);
 
 // defining a resource that is a literal object
 define('setup-data', { ... json blob ... });
@@ -33,8 +35,9 @@ define('cool-func', function() { ... }, true);
 // This will automatically keep checking for window.moment until it is defined:
 define.external('moment');
 
-// This will do the same for window.jQuery. resource.js will check for the global variable 'jQuery'
-// (capital 'Q') but will register it as 'jquery' within the resource.js dependency registry
+// This will do the same for window.jQuery. resource.js will check for the 
+// global variable 'jQuery' (capital 'Q') but will register it as 'jquery' 
+// within the resource.js dependency registry
 define.external('jquery', 'jQuery');
 ```
 ### `define.remote` : Declare a url from which a resource can be lazy-loaded
@@ -43,19 +46,17 @@ define.external('jquery', 'jQuery');
 // In manifest-dev.js:
 define.remote('app-user-form', '/js/admin/app-user-form.js');
 define.remote('app-roles-form', '/js/admin/app-roles-form.js');
-define.remote('app-group-form', '/js/admin/app-group-form.js');
-define.remote('app-user-audit', '/js/admin/app-user-form.js');
+define.remote('app-group-form', '/js/admin/app-group-form.js'); 
 
 // In manifest-prod.js
 // It's ok to use the same url for multiple resources
 const adminBundleUrl = '/dist/js/adminForms.js';
 define.remote('app-user-form', adminBundleUrl);
 define.remote('app-roles-form', adminBundleUrl);
-define.remote('app-group-form', adminBundleUrl);
-define.remote('app-user-audit', adminBundleUrl);
+define.remote('app-group-form', adminBundleUrl); 
 
 // ... But it's more convenient to use array syntax for this
-define.remote(['app-user-form', 'app-roles-form', 'app-group-form', 'app-user-audit'], adminBundleUrl);
+define.remote(['app-user-form', 'app-roles-form', 'app-group-form'], adminBundleUrl);
 ```
 
 ### `resource.destroy` : Remove resource from internal registry
@@ -68,7 +69,7 @@ const history_rsrc = 'widget-history-' + component_guid;
 
 define.remote(history_rsrc, '/widget/history/' + widget_id, true); 
 
-require([history_rsrc, 'app-utils', 'jquery', 'app-forms', 'widget-forms'], function(history) {
+require([history_rsrc, 'jquery', 'widget-forms'], function(history) {
         const $ = require('jquery'); 
         const WidgetForm = require('app-widget-form');
         new WidgetForm($('#div-' + component_guid), component_guid, history);
