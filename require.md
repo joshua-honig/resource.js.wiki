@@ -5,17 +5,10 @@ As in AMD loaders, `require` can be used to define an anonymous action to be inv
 > resource.js operates within one or more `Context`s. The globally exported variable `resource` is also a reference to the current default context. The global function `require` is an alias for the `require` method on the current default context. Thus `require` is an alias for `window.resource.require`, and `require` can also be called on any `Context` instance.
 
 #### Syntax
-```typescript
-// Default global context via global function:
+```typescript 
 require(resourceID:string):any
 require(dependency:string, action:Function):void
-require(dependencies:string[], action:Function):void
-
-// Default global context via global 'resource' variable
-resource.require(...)
-
-// On a specific context
-[context].require(...)
+require(dependencies:string[], action:Function):void 
 ```
 
 ### Schedule an anonymous function to be invoked when all dependencies are resolved
