@@ -6,7 +6,8 @@ resource.js exports global `define` and `require` functions which work similar t
   - [`require`](#require) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define#require))
   - [`resource.destroy`](#resourcedestroy) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/Context#destroy))
 
-### `define` : Associate a string identifier with a factory function or literal value
+### `define`
+Associate a string identifier with a factory function or literal value
 
 ```javascript
 // typical factory function definition with no dependencies
@@ -29,7 +30,8 @@ define('setup-data', { ... json blob ... });
 define('cool-func', function() { ... }, true);
 ```
 
-### `define.external` : Identify an externally define resource
+### `define.external`
+Identify an externally define resource
 
 ```javascript
 // This will automatically keep checking for window.moment until it is defined:
@@ -40,7 +42,8 @@ define.external('moment');
 // within the resource.js dependency registry
 define.external('jquery', 'jQuery');
 ```
-### `define.remote` : Declare a url from which a resource can be lazy-loaded
+### `define.remote`
+Declare a url from which a resource can be lazy-loaded
 
 ```javascript
 // In manifest-dev.js:
@@ -58,7 +61,8 @@ define.remote('app-group-form', adminBundleUrl);
 // ... But it's more convenient to use array syntax for this
 define.remote(['app-user-form', 'app-roles-form', 'app-group-form'], adminBundleUrl);
 ```
-### `require` : Execute an action when all dependencies are resolved, or retrieve a resource by id
+### `require`
+Execute an action when all dependencies are resolved, or retrieve a resource by id
 
 ```javascript
 // Retrieve a resource by id. Does not guarantee the resource is defined or resolved
@@ -75,7 +79,8 @@ require('all-the-things', function(things) {
 });
 ```
 
-### `resource.destroy` : Remove resource from internal registry
+### `resource.destroy`
+Remove resource from internal registry
 
 ```javascript
 // Generated on the server with an injected guid:
