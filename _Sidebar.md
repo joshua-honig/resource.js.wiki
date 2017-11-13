@@ -4,3 +4,4 @@
     - [`define`](https://github.com/joshua-honig/resource.js/wiki/define)
        - [`define.external`](https://github.com/joshua-honig/resource.js/wiki/define#defineexternal)
        - [`define.remote`](https://github.com/joshua-honig/resource.js/wiki/define#defineremote)
+    - [`require`](https://github.com/joshua-honig/resource.js/wiki/require)
