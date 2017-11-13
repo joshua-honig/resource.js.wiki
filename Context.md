@@ -16,14 +16,18 @@ A new named context can be created with the `Context.create` method. A string na
 
 ```typescript
 resource.Context.create(name:string, force:boolean = false):Context;
+resource.Context.create(name:string, parentContext:Context, force:boolean = false):Context;
 ```
 ### Parameters
 |Name|Type|Default|Description|
 |----|----|-------|-----------|
 |name|string||The case-sensitive name of the context to create|
 |force|boolean|false|Whether to overwrite any existing context with the same name|
+|parentContext|Context||Parent context (inherits modules defined or resolved in parent context)|
 
- 
+### Parent Context
+If a parent context is provided to `Context.create`, the newly created context will maintain a reference to its parent context. Any modules defined in the parent are also available on the child context, but not the other way around. Because the parent context is a subset of the child context, the same module cannot be explicitly defined on both the parent and the child. 
+
 ## `Context.get`
 
 A previously created context can be retrieved by name, and optionally created if it does not yet exist. A complete example is provided at the end of this document. 
@@ -61,3 +65,30 @@ resource.Context.destroy(context:Context, recursive:boolean = true):void;
 
 The example provided in the `destroy` method can be reworked more cleanly with a named context:
 
+### Example
+```javascript
+// Generated on the server with an injected guid:
+const widget_id  = 3023;
+const component_guid = '8d5b00b3db9043bd87bb952ccb2f3c29';
+const context = resource.Context.create(component_guid, resource);
+
+// Fetch these json blobs in parallel:
+context.define.remote('history', '/widget/history/' + widget_id, true);
+context.define.remote('relations', '/widget/relations/' + widget_id, true);
+context.define.remote('graph', '/widget/graph/' + widget_id, true);
+
+context.require(['history', 'relations', 'graph', 'app-utils', 'jquery', 'app-forms', 'widget-forms'], 
+    function(history, relations, graph) {
+        let $ = require('jquery');
+        let $form = $('#div-' + component_guid);
+        let widgetForm = require('app-widget-form');
+        new widgetForm($form, component_guid, history, relations, graph);
+    }
+);
+
+// In widget.dispose:
+function dispose() {
+    resource.Context.destroy(context);
+}
+```
+ 
