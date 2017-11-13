@@ -57,4 +57,7 @@ resource.Context.destroy(context:Context, recursive:boolean = true):void;
 |recursive|boolean|true|Whether to call destroy() on each of the context's defined resources|
 |strict|boolean|false|Whether to throw an error if the specified named context does not exist| 
  
+## Example
+
+The example provided in the `destroy` method can be reworked more cleanly with a named context:
 
