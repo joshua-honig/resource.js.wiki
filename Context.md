@@ -2,13 +2,13 @@
 
 The resource.js dependency handling methods (`define`, `require`, etc) and configuration properties are always associated with a specific instance of a resource.js `Context`. For convenience, the globally exported variable `resource` is also a reference to a default context. In addition, the globally exported functions `define` and `require` are in fact bound to the instance `define` and `require` methods of the default context.
 
-However, any number of new, named contexts can be created using `resource.Context.create`. All members on the global `resource` object are also available on any context instance, and all configuration properties are specific to the applicable instance. The only configuration that is shared across all context is the current ajax provider (see `ajaxProvider`, `useJQuery`, `useAxios`). 
+In addition to the default context, any number of new, named contexts can be created using `resource.Context.create`. All members on the global `resource` object are also available on any context instance, and all configuration properties are specific to the applicable instance. The only configuration that is shared across all contexts is the current ajax provider (see `ajaxProvider`, `useJQuery`, `useAxios`). 
 
 # Instance members
 The instance members of a specific `Context` instance are the same as for the global default context, as documented elsewhere in this wiki.
 
 # Static methods
-The `Context` class itself has several static methods that can be used to create, retrieve, or destroy new `Context`s. The default context (`resource` itself) cannot be explicitly destroyed, but the same effect can be achieved by calling the `reset()` method on the default context.
+The `Context` class itself also has several static methods that can be used to create, retrieve, or destroy new `Context`s. The default context (`resource` itself) cannot be explicitly destroyed, but the same effect can be achieved by calling the `reset()` method on the default context.
 
 ## `Context.create`
 
