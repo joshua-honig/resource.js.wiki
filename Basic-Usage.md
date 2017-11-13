@@ -58,6 +58,22 @@ define.remote('app-group-form', adminBundleUrl);
 // ... But it's more convenient to use array syntax for this
 define.remote(['app-user-form', 'app-roles-form', 'app-group-form'], adminBundleUrl);
 ```
+### `require` : Execute an action when all dependencies are resolved, or retrieve a resource by id
+
+```javascript
+// Retrieve a resource by id. Does not guarantee the resource is defined or resolved
+const $ = require('jquery');
+
+// An anonymous function to be invoke when all dependencies are resolved
+require(['jquery', 'app-user-form'], function($, UserForm) {
+    new UserForm($('#user-form'));
+});
+
+// If there is only on dependency, it can be provided as a bare string
+require('all-the-things', function(things) {
+    things.doStuff();
+});
+```
 
 ### `resource.destroy` : Remove resource from internal registry
 
