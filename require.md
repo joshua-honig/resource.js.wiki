@@ -12,16 +12,10 @@ require(dependency:string, action:Function):void
 require(dependencies:string[], action:Function):void
 
 // Default global context via global 'resource' variable
-resource.require(resourceID:string):any
-resource.require(dependency:string, action:Function):void
-resource.require(dependencies:string[], action:Function):void
+resource.require(...)
 
 // On a specific context
-[context].require(resourceID:string):any
-[context].require(dependency:string, action:Function):void
-[context].require(dependencies:string[], action:Function):void
-
-
+[context].require(...)
 ```
 
 ### Schedule an anonymous function to be invoked when all dependencies are resolved
