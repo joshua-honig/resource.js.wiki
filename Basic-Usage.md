@@ -3,7 +3,7 @@ resource.js exports global `define` and `require` functions which work similar t
   - [`define`](#define) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define))
   - [`define.external`](#defineexternal) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define#defineexternal))
   - [`define.remote`](#defineremote) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define#defineremote))
-  - [`require`](#require) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define#require))
+  - [`require`](#require) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/require))
   - [`resource.destroy`](#resourcedestroy) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/Context#destroy))
 
 ### `define`
