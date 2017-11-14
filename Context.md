@@ -1,11 +1,22 @@
 # Context
 
-The resource.js dependency handling methods (`define`, `require`, etc) and configuration properties are always associated with a specific instance of a resource.js `Context`. For convenience, the globally exported variable `resource` is also a reference to a default context. In addition, the globally exported functions `define` and `require` are in fact bound to the instance `define` and `require` methods of the default context.
+All resource.js methods and properties are in fact instance members of a resource `Context`. resource.js automatically creates a single default context, which is also exported as the global variable `resource`. This same default context is exposed as the singleton static property `default` on the `Context` class itself. In addition, resource.js exports the `define` and `require` methods of the default context as global functions:
 
+#### Global exports of default context
+|Identifier|Fully Qualified Equivalent|
+|----------|--------------------------|
+|`resource`|`resource.Context.default`|
+|`define`|`resource.Context.default.define` or `resource.define`|
+|`require`|`resource.Context.default.require` or `resource.require`|
+   
+#### User created contexts
 In addition to the default context, any number of new, named contexts can be created using `resource.Context.create`. All members on the global `resource` object are also available on any context instance, and all configuration properties are specific to the applicable instance. The only configuration that is shared across all contexts is the current ajax provider (see `ajaxProvider`, `useJQuery`, `useAxios`). 
 
 # Instance members
 The instance members of a specific `Context` instance are the same as for the global default context, as documented elsewhere in this wiki.
+
+# Static Properties
+The `Context` class itself has a single property `default`, which is the singleton default context (also exported as the global variable `resource`).
 
 # Static methods
 The `Context` class itself also has several static methods that can be used to create, retrieve, or destroy new `Context`s. The default context (`resource` itself) cannot be explicitly destroyed, but the same effect can be achieved by calling the `reset()` method on the default context.
