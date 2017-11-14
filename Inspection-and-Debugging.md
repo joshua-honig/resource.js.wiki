@@ -119,6 +119,7 @@ resource.list.actions():ResourceInfo[];
 #### Aliases Methods
 
 The following table illustrates the equivalent `list` calls for each of the aliased methods:
+
 |Method|Equivalent|Description|
 |------|----------|-----------|
 |`all`|`list(true, true, null, null, true)`|Return information about all resources, actions, and internal url resources|
