@@ -5,15 +5,15 @@ resource.js provides a variety of methods and properties to aid inspection and d
     - [`is.defined`](#isdefined)
     - [`is.resolved`](#isresolved)
   - [`ResourceInfo`](#resourceinfo-class)
-  - `describe`
-  - `list`
-    - `list.all`
-    - `list.resources`
-    - `list.actions`
-    - `list.resolved`
-    - `list.unresolved`
-    - `list.defined`
-    - `list.undefined`
+  - [`describe`](#describe)
+  - [`list`](#list)
+    - [`list.all`](#aliased-list-methods)
+    - [`list.resources`](#aliased-list-methods)
+    - [`list.actions`](#aliased-list-methods)
+    - [`list.resolved`](#aliased-list-methods)
+    - [`list.unresolved`](#aliased-list-methods)
+    - [`list.defined`](#aliased-list-methods)
+    - [`list.undefined`](#aliased-list-methods)
 
 ## `debug` property
 
@@ -116,7 +116,7 @@ resource.list.actions():ResourceInfo[];
 |includeResolved|boolean?|undefined|Whether to filter for resolved or resolved resources. If this argument is not provided, both resolved and unresolved resources will be included|
 |includeUrls|boolean|false|Whether to include information about internal url resources, which represent unique urls referenced via `define.remote`|
 
-#### Aliases Methods
+#### Aliased `list` Methods
 
 The following table illustrates the equivalent `list` calls for each of the aliased methods:
 
