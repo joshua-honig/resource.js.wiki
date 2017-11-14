@@ -37,7 +37,7 @@ resource.is.defined(resourceID:string):boolean;
 resource.is.resolved(resourceID:string):boolean;
 ```
 
-`is.resolved` returns a boolean indicating whether or not the provided resource ID has been *resolved*. Literal resources are immediately resolved upon definition, while JavaScript module resources are only resolved when their factory methods have executed. 
+`is.resolved` returns a boolean indicating whether or not the provided resource ID has been *resolved*. Resolving a literal resource consists of reading the provided literal value, or executing the provided factory function. When resources are resolved depends both on whether it depends on any other resources, and on the value of the `config.immediateResolve` property.
 
 ### `is.default`
 
