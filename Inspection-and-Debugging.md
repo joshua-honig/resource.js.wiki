@@ -124,7 +124,7 @@ The following table illustrates the equivalent `list` calls for each of the alia
 |------|----------|-----------|
 |`all`|`list(true, true, null, null, true)`|Return information about all resources, actions, and internal url resources|
 |`defined`|`list(true, true, true)`|Return information about all defined resources and actions|
-|`undefined`|`list(true, false, false)|Return information about all undefined resources. A resource exists in the registry but is undefined if its ID has been referenced in a dependency list, but `define` has not been called for the resource|
+|`undefined`|`list(true, false, false)`|Return information about all undefined resources. A resource exists in the registry but is undefined if its ID has been referenced in a dependency list, but `define` has not been called for the resource|
 |`resolved`|`list(true, false, null, true)`|Return information about all resolved resources. Actions are immediately removed when they are executed, so there are no "resolved" actions in the resource.js registry|
 |`unresolved`|`list(true, true, null, false)`|Return information about all unresolved resources and actions|
 |`actions`|`list(false, true)`|Return information about pending actions registered with `require`. By definition, all returned ResourceInfos will have isDefined = true and isResolved = false.|
