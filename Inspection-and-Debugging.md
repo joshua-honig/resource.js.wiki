@@ -1,6 +1,6 @@
 resource.js provides a variety of methods and properties to aid inspection and debugging of the resource management process. All of the following members are available on the default [`Context`](https://github.com/joshua-honig/resource.js/wiki/Context) as well as any user-created `Context`:
 
-  - [`debug`](#debug)
+  - [`debug`](#debug-property)
   - [`is`](#is)
     - [`is.defined`](#isdefined)
     - [`is.resolved`](#isresolved)
