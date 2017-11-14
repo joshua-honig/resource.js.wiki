@@ -1,11 +1,58 @@
-resource.js provides a variety of methods and properties to aid inspection and debugging of the resource management process. 
+resource.js provides a variety of methods and properties to aid inspection and debugging of the resource management process. All of the following members are available on the default [`Context`](https://github.com/joshua-honig/resource.js/wiki/Context) as well as any user-created `Context`:
 
-  - `debug` property
-  - `list`
-  - `describe`
+  - `debug` 
   - `is`
-
-
+    - `is.defined`
+    - `is.resolved`
+  - `ResourceInfo`
+  - `describe`
+  - `list`
+    - `list.all`
+    - `list.resources`
+    - `list.actions`
+    - `list.resolved`
+    - `list.unresolved`
+    - `list.defined`
+    - `list.undefined`
 
 ## `debug` property
 
+Setting the `resource.debug` property to `true` or `false` will toggle detailed debugging messages logged to the console during the resource definition and resolution process. Some messages, such as a warning when attempting to redefine the same resource ID, are logged to the console even if `resource.debug` is false.
+
+## `is`
+
+The `is` property itself does not do anything, but contains three members for determining the status of certain resources or of the applicable `Context` itself:
+
+### `is.defined`
+
+```typescript
+resource.is.defined(resourceID:string):boolean;
+```
+
+`is.defined` returns a boolean indicating whether or not the provided resource ID has been defined. A resource is only defined when `define` has been called with the applicable resource ID.
+
+### `is.resolved`
+
+```typescript
+resource.is.resolved(resourceID:string):boolean;
+```
+
+`is.resolved` returns a boolean indicating whether or not the provided resource ID has been *resolved*. Literal resources are immediately resolved upon definition, while JavaScript module resources are only resolved when their factory methods have executed. 
+
+### `is.default`
+
+``` typescript
+readonly resource.is.default:boolean;
+```
+
+`is.default` is a read-only property indicating whether the applicable context instance is the singleton default context:
+
+#### Example:
+
+```javascript
+console.log(resource.is.default); // true
+console.log(resource.Context.default.is.default); // true
+
+var context = resource.Context.create('my context');
+console.log(context.is.default); // false
+```
