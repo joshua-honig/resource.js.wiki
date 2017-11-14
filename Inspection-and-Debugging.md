@@ -59,7 +59,7 @@ console.log(context.is.default); // false
 
 ## `ResourceInfo` class
 
-The [`list`](#list) and [`describe`](#methods) documented below return `ResourceInfo` objects. `ResourceInfo` objects provide read-only access to extended information about any resource or pending anonymous action. `ResourceInfo` contains the following properties:
+The [`list`](#list) and [`describe`](#describe) methods documented below return `ResourceInfo` objects. `ResourceInfo` objects provide read-only access to extended information about any resource or pending anonymous action. `ResourceInfo` contains the following properties:
 
 |Property|Type|Description|
 |--------|----|-----------|
@@ -70,7 +70,31 @@ The [`list`](#list) and [`describe`](#methods) documented below return `Resource
 |isRemote|boolean|Whether this ResourceInfo represents a lazy-loaded resource registered with [`define.remote`](https://github.com/joshua-honig/resource.js/wiki/define#defineremote)|
 |definition|any|The factory function or literal value that defines the resource|
 |value|any|The resolved value of the resource : Either the literal value provided as the definition, or the result of invoking the factory function provided as the definition|
-|dependsOn.resolved|ResourceInfo[]|An array of ResourceInfo object representing the resolved resources on which the current resource depends|
-|dependsOn.unresolved|ResourceInfo[]|An array of ResourceInfo object representing the unresolved resources on which the current resource depends|
-|pendingDependents.actions|ResourceInfo|An array of ResourceInfo object representing the anonymous actions registered with `require`, and which depend on this resource. This will be empty if the resource is resolved|
-|pendingDependents.resources|ResourceInfo|An array of ResourceInfo object representing the resources registered with `define`, and which depend on this resource. This will be empty if the resource is resolved|
+|dependsOn.resolved|ResourceInfo[]|An array of ResourceInfo objects representing the resolved resources on which the current resource depends|
+|dependsOn.unresolved|ResourceInfo[]|An array of ResourceInfo objects representing the unresolved resources on which the current resource depends|
+|pendingDependents.actions|ResourceInfo[]|An array of ResourceInfo objects representing the anonymous actions registered with `require`, and which depend on this resource. This will be empty if the resource is resolved|
+|pendingDependents.resources|ResourceInfo[]|An array of ResourceInfo objects representing the resources registered with `define`, and which depend on this resource. This will be empty if the resource is resolved|
+
+## `describe`
+
+`describe` will return a [`ResourceInfo`](#resourceinfo-class) object for the provided resourceID. This will return null for resourceIDs that have not been defined or referenced via another resource or action's list of dependencies.
+
+#### Syntax
+```typescript
+resource.describe(resourceID:string):ResourceInfo
+```
+
+## `list`
+
+`list` will return an array of [`ResourceInfo`](#resourceinfo-class) objects, filtered per the provided arguments:
+
+#### Syntax
+```typescript
+resource.list(
+    includeResources:boolean = true,
+    includeAnonymous:boolean = true,
+    includeDefined:boolean | undefined = undefined,
+    includeResolved:boolean | undefined = undefined,
+    includeUrls:boolean = false
+);
+```
