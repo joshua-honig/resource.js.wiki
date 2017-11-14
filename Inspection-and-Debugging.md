@@ -86,7 +86,7 @@ resource.describe(resourceID:string):ResourceInfo
 
 ## `list`
 
-`list` will return an array of [`ResourceInfo`](#resourceinfo-class) objects, filtered per the provided arguments:
+`list` will return an array of [`ResourceInfo`](#resourceinfo-class) objects, filtered per the provided arguments. Several filtered aliases are also provided, which are shortcuts for calling `list` with different combinations of arguments.
 
 #### Syntax
 ```typescript
@@ -96,5 +96,13 @@ resource.list(
     includeDefined:boolean | undefined = undefined,
     includeResolved:boolean | undefined = undefined,
     includeUrls:boolean = false
-);
+):ResourceInfo[];
+
+resource.list.all():ResourceInfo[];
+resource.list.resolved():ResourceInfo[];
+resource.list.unresolved():ResourceInfo[];
+resource.list.defined():ResourceInfo[];
+resource.list.undefined():ResourceInfo[];
+resource.list.resources():ResourceInfo[];
+resource.list.actions():ResourceInfo[];
 ```
