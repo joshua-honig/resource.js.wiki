@@ -92,7 +92,7 @@ resource.describe(resourceID:string):ResourceInfo
 ```typescript
 resource.list(
     includeResources:boolean = true,
-    includeAnonymous:boolean = true,
+    includeActions:boolean = true,
     includeDefined:boolean | undefined = undefined,
     includeResolved:boolean | undefined = undefined,
     includeUrls:boolean = false
@@ -106,3 +106,25 @@ resource.list.undefined():ResourceInfo[];
 resource.list.resources():ResourceInfo[];
 resource.list.actions():ResourceInfo[];
 ```
+#### Arguments
+
+|Name|Type|Default|Description|
+|----|----|-------|-----------|
+|includeResources|boolean|true|Whether to include information about named resources, as registered with `define` or referenced via dependency lists|
+|includeActions|boolean|true|Whether to include information about actions registered with `require`|
+|includeDefined|boolean?|undefined|Whether to filter for defined or undefined resources. If this argument is not provided, both defined and undefined resources will be included|
+|includeResolved|boolean?|undefined|Whether to filter for resolved or resolved resources. If this argument is not provided, both resolved and unresolved resources will be included|
+|includeUrls|boolean|false|Whether to include information about internal url resources, which represent unique urls referenced via `define.remote`|
+
+#### Aliases Methods
+
+The following table illustrates the equivalent `list` calls for each of the aliased methods:
+|Method|Equivalent|Description|
+|------|----------|-----------|
+|`all`|`list(true, true, null, null, true)`|Return information about all resources, actions, and internal url resources|
+|`defined`|`list(true, true, true)`|Return information about all defined resources and actions|
+|`undefined`|`list(true, false, false)|Return information about all undefined resources. A resource exists in the registry but is undefined if its ID has been referenced in a dependency list, but `define` has not been called for the resource|
+|`resolved`|`list(true, false, null, true)`|Return information about all resolved resources. Actions are immediately removed when they are executed, so there are no "resolved" actions in the resource.js registry|
+|`unresolved`|`list(true, true, null, false)`|Return information about all unresolved resources and actions|
+|`actions`|`list(false, true)`|Return information about pending actions registered with `require`. By definition, all returned ResourceInfos will have isDefined = true and isResolved = false.|
+|`resources`|`list(true, false)`|Return information about resources defined with `define` or referenced via a dependency list|
