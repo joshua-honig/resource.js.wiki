@@ -56,3 +56,18 @@ console.log(resource.Context.default.is.default); // true
 var context = resource.Context.create('my context');
 console.log(context.is.default); // false
 ```
+
+## `ResourceInfo` class
+
+The [`list`](#list) and [`describe`](#methods) documented below return `ResourceInfo` objects. `ResourceInfo` objects provide read-only access to extended information about any resource or pending anonymous action. `ResourceInfo` contains the following properties:
+
+|Property|Type|Description|
+|--------|----|-----------|
+|id|string|The resource id|
+|isDefined|boolean|Whether the resource has been defined by a call to `define`|
+|isResolved|boolean|Whether the resource has been resolved|
+|isAnonymousAction|boolean|Whether this ResourceInfo represents an anonymous action registered by calling [`require`](https://github.com/joshua-honig/resource.js/wiki/require)|
+|definition|any|The factory function or literal value that defines the resource|
+|dependsOn.resolved|ResourceInfo[]|An array of ResourceInfo object representing the resolved resources on which the current resource depends|
+|dependsOn.unresolved|ResourceInfo[]|An array of ResourceInfo object representing the unresolved resources on which the current resource depends|
+|value|any|The resolved value of the resource : Either the literal value provided as the definition, or the result of invoking the factory function provided as the definition|
