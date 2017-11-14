@@ -4,7 +4,7 @@ resource.js provides a variety of methods and properties to aid inspection and d
   - [`is`](#is)
     - [`is.defined`](#isdefined)
     - [`is.resolved`](#isresolved)
-  - [`ResourceInfo`](#resourceinfo)
+  - [`ResourceInfo`](#resourceinfo-class)
   - `describe`
   - `list`
     - `list.all`
@@ -67,7 +67,10 @@ The [`list`](#list) and [`describe`](#methods) documented below return `Resource
 |isDefined|boolean|Whether the resource has been defined by a call to `define`|
 |isResolved|boolean|Whether the resource has been resolved|
 |isAnonymousAction|boolean|Whether this ResourceInfo represents an anonymous action registered by calling [`require`](https://github.com/joshua-honig/resource.js/wiki/require)|
+|isRemote|boolean|Whether this ResourceInfo represents a lazy-loaded resource registered with [`define.remote`](https://github.com/joshua-honig/resource.js/wiki/define#defineremote)|
 |definition|any|The factory function or literal value that defines the resource|
+|value|any|The resolved value of the resource : Either the literal value provided as the definition, or the result of invoking the factory function provided as the definition|
 |dependsOn.resolved|ResourceInfo[]|An array of ResourceInfo object representing the resolved resources on which the current resource depends|
 |dependsOn.unresolved|ResourceInfo[]|An array of ResourceInfo object representing the unresolved resources on which the current resource depends|
-|value|any|The resolved value of the resource : Either the literal value provided as the definition, or the result of invoking the factory function provided as the definition|
+|pendingDependents.actions|ResourceInfo|An array of ResourceInfo object representing the anonymous actions registered with `require`, and which depend on this resource. This will be empty if the resource is resolved|
+|pendingDependents.resources|ResourceInfo|An array of ResourceInfo object representing the resources registered with `define`, and which depend on this resource. This will be empty if the resource is resolved|
