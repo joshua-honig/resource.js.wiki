@@ -6,3 +6,4 @@
 - [`require`](https://github.com/joshua-honig/resource.js/wiki/require)
 - [`destroy`](https://github.com/joshua-honig/resource.js/wiki/destroy)
 - [`Context`](https://github.com/joshua-honig/resource.js/wiki/Context)
+- [Inspection and Debugging](https://github.com/joshua-honig/resource.js/wiki/Inspection-and-Debugging)
