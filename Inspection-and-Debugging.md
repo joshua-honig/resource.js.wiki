@@ -75,6 +75,10 @@ The [`list`](#list) and [`describe`](#describe) methods documented below return 
 |pendingDependents.actions|ResourceInfo[]|An array of ResourceInfo objects representing the anonymous actions registered with `require`, and which depend on this resource. This will be empty if the resource is resolved|
 |pendingDependents.resources|ResourceInfo[]|An array of ResourceInfo objects representing the resources registered with `define`, and which depend on this resource. This will be empty if the resource is resolved|
 
+### `format`
+
+Both individual `ResourceInfo` and the arrays of `ResourceInfo` as returned by the `list` method and its aliases have a `format` method. Calling `format()` on an individual ResourceInfo will return the name, followed by lists of unresolved dependencies or dependent actions and resources, as applicable. Calling `format()` on an array of `ResourceInfo` returned from `list` will return a sorted list of all `ResourceInfo`s in the array, categorized into resolved resources, unresolved resources, undefined resources, and pending actions.
+ 
 ## `describe`
 
 `describe` will return a [`ResourceInfo`](#resourceinfo-class) object for the provided resourceID. This will return null for resourceIDs that have not been defined or referenced via another resource or action's list of dependencies.
