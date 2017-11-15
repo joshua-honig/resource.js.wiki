@@ -1,3 +1,7 @@
+> resource.js is a lightweight, flexible dependency loader for JavaScript. It loads scripts, json, object references, or anything else in the right order. That's it! The API was designed to be obvious, and is focused on working directly with plain JavaScript or other assets. Unlike other JavaScript module loaders, there are no constraints whatsoever about the format of files, the type of the resource, or the file layout of a project. 
+>
+> See the [wiki for complete docs](https://github.com/joshua-honig/resource.js/wiki)!
+
 resource.js exports global `define` and `require` functions which work similar to the AMD spec, except that module IDs are required for `define` and referenced module ids are treated as literal identifiers, not paths.
 
   - [`define`](#define) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define))
