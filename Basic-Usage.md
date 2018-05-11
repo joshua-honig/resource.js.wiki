@@ -1,6 +1,6 @@
 resource.js exports global `define` and `require` functions which work similar to the AMD spec, except that module IDs are required for `define` and referenced module ids are treated as literal identifiers, not paths.
 
-  - [`define`](#define) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define))
+  - [`define`](#define) ([*full docs*](define))
   - [`define.external`](#defineexternal) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define#defineexternal))
   - [`define.remote`](#defineremote) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/define#defineremote))
   - [`require`](#require) ([*full docs*](https://github.com/joshua-honig/resource.js/wiki/require))
